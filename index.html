@@ -64,20 +64,26 @@
         <h2>Install</h2>
         <p class="hint">Drag the button below to your bookmarks bar:</p>
         <p>
-            <a class="bookmarklet" id="install" href="javascript:void(0)">📌 Web Font Picker</a>
+            <a class="bookmarklet" id="install" href='javascript:(function(){
+    var WFP = window.WFP = window.WFP || {},
+        protocol = window.location.protocol === "https:" ? "https:" : "http:";
+    WFP.bookmarklet = 4;
+    WFP.Picker && WFP.Picker.show();
+    if (WFP.attached || WFP.Picker) return;
+    var link = document.createElement("link");
+    link.rel = "stylesheet";
+    link.href = protocol + "//djsnipa1.github.io/google-font-bookmarklet/WFP.css";
+    document.head.appendChild(link);
+    var script = document.createElement("script");
+    script.src = protocol + "//djsnipa1.github.io/google-font-bookmarklet/WFP.full.min.js";
+    document.head.appendChild(script);
+    WFP.attached = true;
+})()'>📌 Web Font Picker</a>
         </p>
 
         <h2>How to use it</h2>
         <p class="step">1. Visit any website you want to preview.</p>
         <p class="step">2. Click your <kbd>Web Font Picker</kbd> bookmark.</p>
         <p class="step">3. Choose a font family and weight from the picker.</p>
-
-        <script>
-            // Injected at build time from ./bookmarklet.js so there's a single
-            // source of truth for the hosted loader. On the dev server it stays
-            // a placeholder no-op; the deployed copy gets the real bookmarklet.
-            var src = '__BOOKMARKLET_SRC__' || 'javascript:void(0)';
-            document.getElementById('install').href = src;
-        </script>
     </body>
 </html>
