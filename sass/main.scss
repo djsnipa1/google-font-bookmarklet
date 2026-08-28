@@ -1,0 +1,602 @@
+@import "variables";
+@import "mixins";
+@import "normalize";
+
+#font-picker {
+    @include default-font;
+    font-size: 13px !important;
+    font-weight: normal !important;
+    color: #8e8e8e !important;
+    line-height: 1.5 !important;
+    text-align: left !important;
+    text-shadow: none !important;
+    background: #e6e6e6;
+    position: fixed;
+    top: 10px;
+    right: -1px;
+    border-radius: 8px 0 0 8px;
+    width: 350px;
+    box-shadow: 0 0 1px rgba(0, 0, 0, 0.5),
+                0 1px 5px rgba(0, 0, 0, 0.15);
+    z-index: 99999;
+
+    -webkit-transition: -webkit-transform 400ms $easing;
+    -moz-transition: -moz-transform 400ms $easing;
+    transition: transform 400ms $easing;
+
+    @include transform(translate3d(400px,0,0));
+    @include no-select;
+
+    * {
+        @include default-font;
+        color: #8e8e8e;
+        text-align: left;
+        @include border-box;
+    }
+
+    ::-webkit-scrollbar {
+        width: 8px;
+        height: 8px;
+    }
+     
+    ::-webkit-scrollbar-track {
+        background-color: #ddd;
+        border-radius: 4px;
+    }
+     
+    ::-webkit-scrollbar-thumb {
+        background-color: #888;
+        border-radius: 4px;
+    }
+
+    ::-webkit-input-placeholder {
+        color: #999;
+        @include transition(all .1s linear);
+    }
+
+    :focus::-webkit-input-placeholder {
+        color: #ccc;
+    }
+
+    :-moz-placeholder {
+        color: #999;
+        @include transition(all .1s linear);
+    }
+
+    :focus:-moz-placeholder {
+        color: #ccc;
+    }
+
+    :-ms-input-placeholder {
+        color: #999;
+    }
+
+    label {
+        font-size: inherit;
+        float: none;
+        width: auto;
+        padding: 0;
+        display: inline;
+    }
+
+    input {
+        margin: 0;
+        box-shadow: none;
+        color: inherit;
+    }
+
+    .clearfix:before,
+    .clearfix:after {
+        content: " ";
+        display: table;
+    }
+
+    .clearfix:after {
+        clear: both;
+    }
+
+    .clearfix {
+        *zoom: 1;
+    }
+}
+
+
+/* ===========================================
+   Header
+ */
+
+#font-picker-header {
+    border-radius: 7px 0 0 0;
+    border-bottom: 1px solid #2d64be;
+    position: relative;
+    z-index: 1; // so that border overlaps Style
+
+    @include linear-gradient(#418aff, #307af2);
+
+    .font-picker-heading {
+        font-size: 14px;
+        font-weight: bold;
+        color: white;
+        display: block;
+        margin: 0;
+        padding: 5px 10px;
+        text-shadow: 0 1px 0 rgba(0,0,0,.2);
+    }
+
+    .add-style {
+        background-image: url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAsAAAALCAYAAACprHcmAAAAGXRFWHRTb2Z0d2FyZQBBZG9iZSBJbWFnZVJlYWR5ccllPAAAAClJREFUeNpi/P//PwMaQBZgRJZgYiAB0E4xC5ob8bmfxs5gHGJBBxBgAKgnBxbaJpzyAAAAAElFTkSuQmCC);
+        background-color: transparent;
+        background-position: center center;
+        background-repeat: no-repeat;
+        float: right;
+        border: none;
+        margin: 4px 5px 0 0;
+        width: 32px;
+        height: 24px;
+        border-radius: 3px;
+        @include transition(all .1s linear);
+        opacity: .6;
+        outline: none;
+
+        &:hover  { background-color: rgba(255,255,255,.15); opacity: 1; }
+        &:active { background-color: rgba(0,0,0,.15); opacity: 1; }
+    }
+}
+
+
+/* ===========================================
+   Style List
+ */
+
+#font-picker-list {
+
+    list-style-type: none;
+    margin: 0;
+    padding: 0 0 8px;
+    position: relative;
+
+    .style {
+        display: block;
+        border-bottom: 1px solid $separator-color;
+    }
+
+        .child {
+            display: none;
+            @include transition(opacity 100ms linear);
+        }
+
+        .selected .child {
+            display: block;
+        }
+
+        .always-visible {
+            display: block;
+            opacity: 1 !important;
+        }
+
+    &.font-menu-open .style,
+    &.font-menu-open .child {
+        display: none;
+    }
+    &.font-menu-open .style.selected {
+        display: block;
+    }
+
+    .inactive .child { opacity: 0.5; }
+    &.font-menu-open .inactive .child { opacity: 1; }
+
+
+    /* ===========================================
+       Selector
+    */
+
+    .selector-wrapper {
+        position: relative;
+
+        input[type=checkbox] {
+            display: none;
+        }
+        .toggle-wrapper {
+            top: 0;
+            bottom: 0;
+            left: 0;
+            position: absolute;
+            cursor: pointer;
+        }
+        .toggle {
+            background-color: #999;
+            width: 14px;
+            height: 14px;
+            border-radius: 7px;
+            margin: 15px 10px 15px 12px;
+            display: block;
+            cursor: pointer;
+            @include transition(box-shadow 100ms linear);
+        }
+        input[type=checkbox]:checked ~ .toggle {
+            background-color: $blue;
+            box-shadow: 0 0 15px $blue;
+        }
+    }
+
+        .selector {
+            font-family: Consolas, Monaco, "Courier New", monospace !important;
+            font-size: 13px;
+            font-weight: bold;
+            color: #555;
+            background: transparent;
+            display: block;
+            height: auto;
+            width: 100%;
+            padding: 15px 15px 15px 42px;
+            border-radius: 0;
+            border: none;
+            outline: none;
+            cursor: default;
+
+            &:hover {
+                background: #eee;
+            }
+        }
+        .selected .selector:hover {
+            background: white;
+        }
+
+
+    .selected .selector {
+        color: #111;
+        border-bottom: 1px solid $separator-color;
+        cursor: text !important;
+    }
+
+    .selected {
+        background: white;
+        border-bottom: 1px solid #b7b7b7;
+        box-shadow: 0 -1px 0 #b7b7b7;
+    }
+
+    &.font-menu-open {
+        overflow: hidden;
+    }
+
+    .overlay {
+        visibility: hidden;
+        opacity: 0;
+        @include transition(opacity .2s $easing);
+    }
+
+    &.font-menu-open .overlay {
+        visibility: visible;
+        opacity: 1;
+        background-color: rgba(0,0,0,.5);
+        position: absolute;
+        top: 0;
+        right: 0;
+        bottom: 0;
+        left: 0;
+        z-index: 1;
+        border-radius: 0 0 0 8px;
+    }
+
+    .destroy {
+        font-size: 12px;
+        color: white;
+        background-color: #ccc;
+        padding: 2px 6px;
+        border: 0;
+        border-radius: 4px;
+        position: absolute;
+        top: 12px;
+        right: 8px;
+
+        &:hover {
+            background-color: #c42323;
+        }
+    }
+
+    .destroy.disabled {
+        display: none;
+    }
+
+
+    /* ===========================================
+       Font menu
+    */
+
+    &.font-menu-open .open-this {
+        background-color: white;
+        box-shadow: 0 3px 12px rgba(0,0,0,.35);
+        position: relative;
+        z-index: 2;
+        display: block;
+
+        @include transition(none);
+
+        .font-list-wrapper {
+            overflow-y: scroll;
+        }
+    }
+
+    .font-list-wrapper {
+
+        /* Scrolling shadows by Lea Verou 
+         * http://lea.verou.me/2012/04/background-attachment-local/
+         */
+
+        background:
+            /* Shadow cover */
+            linear-gradient(white 30%, rgba(255,255,255,0)),
+            /* Shadow */
+            linear-gradient(rgba(0,0,0,.2), rgba(0,0,0,0));
+
+        background-repeat: no-repeat;
+        background-color: white;
+        background-size: 100% 30px, 100% 8px;
+        
+        background-attachment: local, scroll;
+    }
+
+    .font {
+        border-bottom: 1px solid $separator-color;
+        cursor: pointer;
+        padding: 9px 11px 6px;
+    }
+
+    .font:hover,
+    .open-this .font:hover {
+        
+        @include linear-gradient(#3482ff, #2173f8);
+
+        * {
+            color: white;
+            border-top-color: white;
+        }
+    }
+    
+    .none {
+        padding-top: 10px;
+        padding-bottom: 10px;
+        span {
+            font-size: 16px;
+            color: #777;
+        }
+        .arrow {
+            margin-top: 11px;
+        }
+    }
+
+    .open-this .current { background-color: rgba(0,0,0,.07); }
+    &.font-menu-open .current-wrapper { display: none; }
+
+        .font-family {
+            white-space: nowrap;
+            overflow: hidden;
+        }
+
+        .weights {
+            @include default-font;
+            font-size: 10px;
+            color: #b3b3b3;
+            float: right;
+            white-space: nowrap;
+            padding-top: 2px;
+        }
+            .weights b, .weights i {
+                font-weight: normal;
+                color: white;
+                background: rgba(0,0,0,0.2);
+                padding: 0 3px 1px;
+                border-radius: 2px;
+                margin-right: 2px;
+                vertical-align: top;
+            }
+            .weights i {
+                font-family: "Times New Roman", serif !important;
+                font-style: italic;
+                border: 1px solid #c5c5c5;
+                color: #c5c5c5;
+                background: transparent;
+                margin-right: 5px;
+                padding: 0 5px 1px 4px;
+            }
+
+            .font:hover {
+                .weights b {
+                    background: white;
+                    color: $blue;
+                }
+
+                .weights i {
+                    color: white;
+                    border-color: white;
+                }
+            }
+
+        .preview {
+            font-size: 24px;
+            color: #666;
+            white-space: nowrap;
+            overflow: hidden;
+        }
+
+        .arrow {
+            float: right;
+            display: block;
+            border-width: 7px 7px 0 7px;
+            border-style: solid;
+            border-color: transparent;
+            border-top-color: #ccc;
+            margin: 12px 0 0 10px;
+        }
+        &.font-menu-open .arrow {
+            display: none;
+        }
+
+        .search-wrapper {
+            width: 100%;
+            margin-top: 7px;
+            display: none;
+        }
+        &.font-menu-open .search-wrapper {
+            display: block;
+        }
+
+        .search {
+            font-weight: bold;
+            font-size: 14px;
+            color: $blue;
+            width: 100%;
+            padding: 10px;
+            border: none;
+            box-shadow: 0 1px 0 $separator-color;
+            outline: none;
+            position: relative;
+            -webkit-appearance: none;
+        }
+
+        .font-list-wrapper {
+            display: none;
+        }
+        &.font-menu-open .font-list-wrapper {
+            display: block;
+        }
+
+        .nothing {
+            display: none;
+
+            p {
+                @include default-font;
+                font-size: 15px;
+                color: #aaa;
+                font-weight: bold;
+                text-align: center;
+                margin: 0;
+                padding: 21px;
+            }
+        }
+
+        .load-more {
+            font-size: 14px;
+            font-weight: bold;
+            color: #666;
+            text-align: center;
+            background: #eaeaea;
+            width: 100%;
+            padding: 10px;
+            border: none;
+            cursor: pointer;
+            display: none;
+            
+            &:hover {
+                @include linear-gradient(#3482ff, #2173f8);
+                color: white;
+            }
+        }
+
+        &.font-menu-open {
+            .no-results .nothing,
+            .load-more {
+                display: block;
+            }
+            .no-results .font-list-wrapper,
+            .all-loaded .load-more {
+                display: none;
+            }
+        }
+
+
+    /* ===========================================
+       Weight
+    */
+
+    .weight {
+        padding: 10px 12px 10px 7px;
+        border-bottom: 1px solid $separator-color;
+        
+        input[type=checkbox] {
+        }
+
+        .section-label {
+            display: inline;
+            margin: 0 9px 0 3px;
+            vertical-align: text-bottom;
+            cursor: pointer;
+        }
+
+        .select-weight {
+            input[type=radio] {
+                display: none;
+            }
+
+            .preview-weight {
+                font-size: 14px;
+                color: #999;
+                cursor: pointer;
+                padding: 1px 4px;
+                border-radius: 3px;
+                border: 1px solid transparent;
+
+                @include transition(background-color .1s linear, border-color .1s linear, color .1s linear);
+                @include no-select;
+
+                &:hover {
+                    color: #444;
+                    border-color: #d1d1d1;
+                }
+            }
+
+            input[type=radio]:checked + .preview-weight {
+                color: #444;
+                background-color: #ddd;
+                border-color: #ddd;
+            }
+        }
+    }
+
+
+    /* ===========================================
+       Color, Font size and Line height
+    */
+
+    .combo {
+
+        .color, .font-size, .line-height {
+            width: 33%;
+            padding: 6px 10px 7px 25px;
+            float: left;
+            width: 35%;
+            position: relative;
+        }
+
+        .color {
+            width: 30%;
+        }
+
+        .font-size, .line-height {
+            border-right: 1px solid $separator-color;
+        }
+
+            input[type=checkbox] {
+                margin: 2px 0 0 -18px;
+                float: left;
+            }
+            label {
+                cursor: pointer;
+                @include no-select;
+            }
+                input[type=checkbox]:checked + span {
+                    color: #444;
+                }
+    }
+
+    .adjustable {
+        font-size: 15px;
+        color: #555;
+        border-bottom: 1px solid #ccc;
+        @include transition(border-color .15s linear);
+
+        &:hover, &.adjusting {
+            border-bottom: 2px solid $blue;
+        }
+    }
+}

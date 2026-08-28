@@ -1,0 +1,11 @@
+.DS_Store
+.sass-cache
+node_modules
+*.sublime-workspace
+*.sublime-project
+build
+example
+.env
+.env.*
+!.env.example
+dist

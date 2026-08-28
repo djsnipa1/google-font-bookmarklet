@@ -1,0 +1,37 @@
+{
+  "name": "webfontpicker",
+  "author": "Chad Boyce",
+  "contributors": [
+    "Daniel Gavrilov (http://gavrilov.co.uk)"
+  ],
+  "description": "A bookmarklet that helps designers preview Web Fonts on any website. Based on the original Web Font Picker by Daniel Gavrilov.",
+  "keywords": [
+    "font",
+    "webfont",
+    "picker",
+    "viewer"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/djsnipa1/google-font-bookmarklet.git"
+  },
+  "version": "0.3.0",
+  "type": "module",
+  "scripts": {
+    "dev": "node scripts/dev.mjs",
+    "build": "vite build",
+    "build:bookmarklet": "node scripts/build-bookmarklet.mjs",
+    "watch": "vite build --watch"
+  },
+  "dependencies": {
+    "backbone": "1.0.0",
+    "jquery": "2.2.4",
+    "underscore": "1.4.4"
+  },
+  "devDependencies": {
+    "lodash": "^4.18.1",
+    "sass": "^1.77.0",
+    "vite": "^5.4.0"
+  },
+  "license": "MIT"
+}
