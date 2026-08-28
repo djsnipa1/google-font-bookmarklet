@@ -15,6 +15,7 @@
     "type": "git",
     "url": "https://github.com/djsnipa1/google-font-bookmarklet.git"
   },
+  "homepage": "https://djsnipa1.github.io/google-font-bookmarklet/",
   "version": "0.3.0",
   "type": "module",
   "scripts": {

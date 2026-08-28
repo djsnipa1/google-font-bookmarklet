@@ -6,10 +6,10 @@ javascript:(function(){
     if (WFP.attached || WFP.Picker) return;
     var link = document.createElement('link');
     link.rel = 'stylesheet';
-    link.href = protocol + '//gavrilov.co.uk/wfp/WFP.css';
+    link.href = protocol + '//djsnipa1.github.io/google-font-bookmarklet/WFP.css';
     document.head.appendChild(link);
     var script = document.createElement('script');
-    script.src = protocol + '//gavrilov.co.uk/wfp/WFP.full.min.js';
+    script.src = protocol + '//djsnipa1.github.io/google-font-bookmarklet/WFP.full.min.js';
     document.head.appendChild(script);
     WFP.attached = true;
 })();

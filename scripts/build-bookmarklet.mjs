@@ -6,7 +6,10 @@ const root = new URL('..', import.meta.url).pathname;
 const dist = resolve(root, 'dist');
 
 // 1. Hosted-loader bookmarklet (same semantics as the original).
-const base = process.env.WFP_BASE_URL || '//gavrilov.co.uk/wfp/';
+// Default base points at this repo's GitHub Pages site; override with
+// WFP_BASE_URL when hosting elsewhere.
+const DEFAULT_BASE = '//djsnipa1.github.io/google-font-bookmarklet/';
+const base = process.env.WFP_BASE_URL || DEFAULT_BASE;
 const loader = `javascript:(function(){
     var WFP = window.WFP = window.WFP || {},
         protocol = window.location.protocol === 'https:' ? 'https:' : 'http:';
@@ -46,6 +49,6 @@ writeFileSync(resolve(dist, 'bookmarklet-dev.txt'), devLoader + '\n');
 console.log('Built bookmarklets:');
 console.log(`  bookmarklet.js               (hosted loader -> ${base})`);
 console.log('  dist/bookmarklet-dev.txt     (tiny loader -> http://localhost:5173/)');
-if (!process.env.WFP_BASE_URL) {
-    console.log('  Set WFP_BASE_URL (e.g. //your-host/path/) to point the hosted loader at your site.');
+if (process.env.WFP_BASE_URL) {
+    console.log('  (WFP_BASE_URL override in effect)');
 }

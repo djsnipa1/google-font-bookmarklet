@@ -63,24 +63,48 @@ server, see the Production build section below.
 ## Production build (hosted bookmarklet)
 
 The bookmarklet itself must stay tiny (browsers truncate large `javascript:`
-URLs), so it loads the real assets from a URL. Host `dist/WFP.full.min.js`
-and `dist/WFP.css` anywhere static (e.g. GitHub Pages), then point the loader
-at it:
+URLs), so it loads the real assets from a URL. Just run:
+
+```sh
+pnpm build
+```
+
+The generated [`bookmarklet.js`](bookmarklet.js) loader already points at this
+repo's GitHub Pages site (`https://djsnipa1.github.io/google-font-bookmarklet/`).
+To host elsewhere, override the base:
 
 ```sh
 WFP_BASE_URL=//<your-host>/<path>/ pnpm build
 ```
 
-Outputs:
+### GitHub Pages with Actions (recommended)
 
-- `dist/WFP.full.min.js` — minified bundle (jQuery, Backbone, Underscore and
+`dist/` is gitignored; instead of committing it, a workflow in
+`.github/workflows/deploy-pages.yml` builds in CI and publishes `dist/` to
+Pages:
+
+1. Add the Google Fonts API key as a repository secret named
+   `VITE_GFONTS_API_KEY` (Settings → Secrets and variables → Actions).
+2. If your GitHub username differs from the workflow's `WFP_BASE_URL`, edit
+   `.github/workflows/deploy-pages.yml` accordingly.
+3. Push to `main` (or run it manually via Actions). The build fails loudly if
+   the secret is missing.
+4. In **Settings → Pages**, set Source to **GitHub Actions**. The site URL is
+   `https://<user>.github.io/<repo>/`.
+5. Use the generated [`bookmarklet.js`](bookmarklet.js) (loader base already
+   points at your Pages site).
+
+Outputs of `pnpm build` (all in `dist/`):
+
+- `WFP.full.min.js` — minified bundle (jQuery, Backbone, Underscore and
   the app in one file)
-- `dist/WFP.css` — compiled stylesheet
-- [`bookmarklet.js`](bookmarklet.js) — a small (~500 B) hosted-loader bookmarklet;
-  this is the one to put in a bookmark. It won't truncate. Uses `WFP_BASE_URL`,
-  defaulting to the original `//gavrilov.co.uk/wfp/` — override it for your host.
-- `dist/bookmarklet-dev.txt` — a tiny loader for the dev server
+- `WFP.css` — compiled stylesheet
+- `bookmarklet-dev.txt` — a tiny loader for the dev server
   (http://localhost:5173); only works while `pnpm dev` runs.
+
+Note: `PNPM` must match the lockfile version for
+`--frozen-lockfile` to pass; the workflow pins pnpm 11 in
+`.github/workflows/deploy-pages.yml` to match your lockfile.
 
 ## Known issues
 
