@@ -1,4 +1,4 @@
-import { readFileSync } from 'node:fs';
+import { readFileSync, writeFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { defineConfig, loadEnv } from 'vite';
@@ -78,6 +78,13 @@ function wfpLegacy(root) {
             spawnSync('node', [resolve(root, 'scripts/build-bookmarklet.mjs')], {
                 stdio: 'inherit',
             });
+            // Serve the demo/landing page at the site root (dev and Pages).
+            // Inject the freshly-built hosted bookmarklet so the install link
+            // always matches the deployed bundle.
+            const bookmarkletSrc = readFileSync(resolve(root, 'bookmarklet.js'), 'utf8').trim();
+            const html = readFileSync(resolve(root, 'index.html'), 'utf8')
+                .replace('__BOOKMARKLET_SRC__', () => bookmarkletSrc);
+            writeFileSync(resolve(root, 'dist/index.html'), html);
         },
     };
 }
