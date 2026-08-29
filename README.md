@@ -2,6 +2,8 @@
 
 A bookmarklet that helps preview Google Web Fonts live on any website.
 
+![Demo of the Web Font Picker previewing a font on an article page](demo.gif)
+
 Built with [Vite](https://vitejs.dev/) and pnpm. The app code is classic
 jQuery + Backbone; Vite bundles it into a single self-contained script.
 
