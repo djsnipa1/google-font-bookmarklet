@@ -237,6 +237,54 @@
             document.body.style.cursor = '';
         }
 
+        // Touch Events
+        // =====================================================================
+
+        function touchStart(event) {
+
+            _this.adjusting = true;
+            _this.fire('start');
+
+            // Touch events retarget to the element where the touch began,
+            // so listeners are attached to the element itself.
+            element.addEventListener('touchmove', touchMove, { passive: false });
+            element.addEventListener('touchend', touchEnd, false);
+            element.addEventListener('touchcancel', touchEnd, false);
+
+            lastX = event.touches[0].clientX;
+            element.classList.add('adjusting');
+
+            // Prevent synthetic mouse events and text selection.
+            event.preventDefault();
+        }
+
+        function touchMove(event) {
+
+            event.preventDefault();
+
+            var dx = event.touches[0].clientX - lastX;
+            var numOfSteps = Math.round(dx / options.stepWidth);
+
+            if (numOfSteps) {
+                var value = currentValue + (options.step * numOfSteps);
+                value = strip(value);
+                _this.set(value);
+                lastX += numOfSteps * options.stepWidth;
+            }
+        }
+
+        function touchEnd(event) {
+
+            _this.adjusting = false;
+            _this.fire('end');
+
+            element.removeEventListener('touchmove', touchMove, false);
+            element.removeEventListener('touchend', touchEnd, false);
+            element.removeEventListener('touchcancel', touchEnd, false);
+
+            element.classList.remove('adjusting');
+        }
+
 
         // Public interface
         // =====================================================================
@@ -294,7 +342,9 @@
         }
 
         element.addEventListener('mousedown', mouseDown, false);
+        element.addEventListener('touchstart', touchStart, { passive: false });
         element.style.cursor = 'ew-resize';
+        element.style.touchAction = 'none';
 
         this.reset();
     }
