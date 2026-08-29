@@ -325,7 +325,9 @@
 
         this.detach = function() {
             element.removeEventListener('mousedown', mouseDown, false);
+            element.removeEventListener('touchstart', touchStart, false);
             element.style.cursor = '';
+            element.style.touchAction = '';
             return this;
         };
 
