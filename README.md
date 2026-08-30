@@ -10,6 +10,8 @@ jQuery + Backbone; Vite bundles it into a single self-contained script.
 Based on the original **Web Font Picker** by
 [Daniel Gavrilov](http://gavrilov.co.uk) (MIT).
 
+![CodeRabbit Pull Request Reviews](https://img.shields.io/coderabbit/prs/github/djsnipa1/google-font-bookmarklet?utm_source=oss&utm_medium=github&utm_campaign=djsnipa1%2Fgoogle-font-bookmarklet&labelColor=171717&color=FF570A&link=https%3A%2F%2Fcoderabbit.ai&label=CodeRabbit+Reviews)
+
 ## Requirements
 
 - Node.js 18+
