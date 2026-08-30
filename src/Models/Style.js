@@ -17,7 +17,7 @@ var Style = Backbone.Model.extend({
         weight: '',
         fontSize: '16px',
         fontStyle: '',
-        color: '#00f',
+        color: '#180ff1',
         lineHeight: '1.5',
         textAlign: 'left',
         textTransform: '',

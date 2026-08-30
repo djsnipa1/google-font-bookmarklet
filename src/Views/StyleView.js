@@ -149,6 +149,12 @@ var StyleView = Backbone.View.extend({
             view.model.enable('color');
         });
 
+        // Keep the color input in sync with the model, so it always shows the
+        // color that is currently applied (or would be).
+        this.listenTo(this.model, 'change:color', function(model, value) {
+            view.$('.change-color').val(value);
+        });
+
 
         Adjustable(this.$('.change-font-size')[0], {
             min: 0,
